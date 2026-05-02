@@ -25,7 +25,8 @@ NEXT_PUBLIC_VOCABUILDARY_API_BASE_URL=https://api-get-away.krishnarajthadesar.in
 
 The gateway must allow this frontend origin in `allowedOrigins`; the frontend
 uses `/auth/login`, `/auth/logout`, `/whoami/me`, and
-`/api/vocabuildary/...` with `credentials: include`.
+clean service URLs like `/api/vocabuildary/me` and `/api/vocabuildary/books`
+with `credentials: include`.
 
 The Books panel uses the Vocabuildary API to create a presigned upload URL,
 uploads PDF/EPUB/MOBI files directly to object storage, then asks the backend
