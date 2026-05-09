@@ -7,17 +7,34 @@ import {
   emptyBookForm,
   emptyLanguageForm,
   emptyPlanEditor,
+  languageLevelsFromSkills,
   newReminderSlot,
   planEditorFromPlan,
   profileFromGatewayUser,
   settingsFormFromUser,
 } from "@/lib/uiHelpers";
 import * as api from "@/lib/vocabuildaryClient";
-import { buildLoginUrl, fetchGatewayUser, logoutGatewayUser } from "@/lib/vocabuildaryApi";
+import {
+  LOCAL_DEV_AUTH_ENABLED,
+  LOCAL_DEV_USER,
+  buildLoginUrl,
+  fetchGatewayUser,
+  logoutGatewayUser,
+} from "@/lib/vocabuildaryApi";
+
+const authSessionCache = {
+  authUser: LOCAL_DEV_AUTH_ENABLED ? LOCAL_DEV_USER : null,
+  profile: null,
+};
+
+function clearAuthSessionCache() {
+  authSessionCache.authUser = null;
+  authSessionCache.profile = null;
+}
 
 export function useVocabuildaryDashboard() {
-  const [authUser, setAuthUser] = useState(null);
-  const [profile, setProfile] = useState(null);
+  const [authUser, setAuthUser] = useState(() => authSessionCache.authUser);
+  const [profile, setProfile] = useState(() => authSessionCache.profile);
   const [reminders, setReminders] = useState([]);
   const [notificationHistory, setNotificationHistory] = useState([]);
   const [learntItems, setLearntItems] = useState([]);
@@ -37,7 +54,7 @@ export function useVocabuildaryDashboard() {
   const [learningPlan, setLearningPlan] = useState(null);
   const [progressItems, setProgressItems] = useState([]);
   const [notificationDays, setNotificationDays] = useState("7");
-  const [authLoading, setAuthLoading] = useState(true);
+  const [authLoading, setAuthLoading] = useState(() => !authSessionCache.authUser);
   const [loading, setLoading] = useState(true);
   const [booksLoading, setBooksLoading] = useState(false);
   const [importsLoading, setImportsLoading] = useState(false);
@@ -85,7 +102,11 @@ export function useVocabuildaryDashboard() {
   const [progressError, setProgressError] = useState("");
   const [historyError, setHistoryError] = useState("");
   const [learntError, setLearntError] = useState("");
-  const [status, setStatus] = useState({ kind: "idle", text: "Checking session" });
+  const [status, setStatus] = useState(() =>
+    authSessionCache.authUser
+      ? { kind: "success", text: "Signed in" }
+      : { kind: "idle", text: "Checking session" }
+  );
   const [form, setForm] = useState(defaultSettingsForm);
   const [planEditor, setPlanEditor] = useState(emptyPlanEditor);
   const [wordViewer, setWordViewer] = useState({
@@ -107,6 +128,7 @@ export function useVocabuildaryDashboard() {
 
   const handleUnauthorized = useCallback((apiError) => {
     if (apiError?.status === 401) {
+      clearAuthSessionCache();
       setAuthUser(null);
       setProfile(null);
       setLearningPlan(null);
@@ -131,6 +153,7 @@ export function useVocabuildaryDashboard() {
 
   const loadProfile = useCallback(async () => {
     const data = await api.getProfile();
+    authSessionCache.profile = data.user;
     setProfile(data.user);
     setForm((current) => settingsFormFromUser(data.user, current));
     return data.user;
@@ -232,8 +255,16 @@ export function useVocabuildaryDashboard() {
     try {
       const data = await api.getLanguageSkills();
       const items = data.items || [];
+      const savedLevels = languageLevelsFromSkills(items);
       setLanguageSkills(items);
       setSkillLevels(data.levels || []);
+      setForm((current) => ({
+        ...current,
+        language_levels: {
+          ...savedLevels,
+          ...current.language_levels,
+        },
+      }));
       setSelectedSkillLanguage((current) => {
         if (current && items.some((item) => item.language?.code === current)) return current;
         return items[0]?.language?.code || "en";
@@ -274,14 +305,19 @@ export function useVocabuildaryDashboard() {
     }
   }, [handleUnauthorized]);
 
-  const loadCatalogWords = useCallback(async ({ append = false, offset = 0 } = {}) => {
+  const fetchCatalogWords = useCallback(async ({
+    append = false,
+    offset = 0,
+    query = "",
+    languageCode = "en",
+  } = {}) => {
     setCatalogLoading(true);
     setCatalogError("");
 
     try {
       const data = await api.searchWords({
-        query: catalogQuery,
-        languageCode: catalogLanguage,
+        query,
+        languageCode,
         limit: 30,
         offset,
       });
@@ -294,7 +330,16 @@ export function useVocabuildaryDashboard() {
     } finally {
       setCatalogLoading(false);
     }
-  }, [catalogLanguage, catalogQuery, handleUnauthorized]);
+  }, [handleUnauthorized]);
+
+  const loadCatalogWords = useCallback(async ({ append = false, offset = 0 } = {}) => {
+    await fetchCatalogWords({
+      append,
+      offset,
+      query: catalogQuery,
+      languageCode: catalogLanguage,
+    });
+  }, [catalogLanguage, catalogQuery, fetchCatalogWords]);
 
   const loadReminderSlots = useCallback(async ({ quiet = false } = {}) => {
     if (!quiet) setSlotsLoading(true);
@@ -364,9 +409,12 @@ export function useVocabuildaryDashboard() {
   }, [handleUnauthorized]);
 
   const checkAuth = useCallback(async () => {
-    setAuthLoading(true);
+    setAuthLoading(!authSessionCache.authUser);
     try {
-      const user = await fetchGatewayUser();
+      const user =
+        authSessionCache.authUser ||
+        (LOCAL_DEV_AUTH_ENABLED ? LOCAL_DEV_USER : await fetchGatewayUser());
+      authSessionCache.authUser = user;
       setAuthUser(user);
       setStatus({ kind: "success", text: "Signed in" });
       let signedInProfile = null;
@@ -378,6 +426,7 @@ export function useVocabuildaryDashboard() {
         }
         const fallbackProfile = profileFromGatewayUser(user);
         signedInProfile = fallbackProfile;
+        authSessionCache.profile = fallbackProfile;
         setProfile(fallbackProfile);
         setForm((current) => settingsFormFromUser(fallbackProfile, current));
         setStatus({ kind: "error", text: profileError.message || "Vocabuildary API unavailable" });
@@ -385,7 +434,10 @@ export function useVocabuildaryDashboard() {
       await loadLearningPlan();
       const skills = await loadLanguageSkills();
       const preferredSkillLanguage =
-        signedInProfile?.learning?.target_language_code || skills[0]?.language?.code || "en";
+        signedInProfile?.learning?.target_language_codes?.[0] ||
+        signedInProfile?.learning?.target_language_code ||
+        skills[0]?.language?.code ||
+        "en";
       const availableSkillLanguage = skills.some(
         (item) => item.language?.code === preferredSkillLanguage
       )
@@ -398,13 +450,14 @@ export function useVocabuildaryDashboard() {
         loadBooks(),
         loadImports(),
         loadLanguages(),
-        loadCatalogWords(),
+        fetchCatalogWords({ query: "", languageCode: "en" }),
         loadReminderSlots(),
         loadProgress(),
         loadLearntWords(),
         loadNotificationHistory(),
       ]);
     } catch (authError) {
+      clearAuthSessionCache();
       setAuthUser(null);
       setProfile(null);
       setLearningPlan(null);
@@ -432,7 +485,7 @@ export function useVocabuildaryDashboard() {
   }, [
     handleUnauthorized,
     loadBooks,
-    loadCatalogWords,
+    fetchCatalogWords,
     loadImports,
     loadLanguages,
     loadLanguageSkills,
@@ -471,7 +524,11 @@ export function useVocabuildaryDashboard() {
       telegram_chat_id: form.telegram_chat_id.trim(),
       learning: {
         enabled: Boolean(form.learning_enabled),
-        target_language_code: form.target_language_code.trim().toLowerCase(),
+        target_language_code: (form.target_language_codes?.[0] || form.target_language_code || "en")
+          .trim()
+          .toLowerCase(),
+        target_language_codes: form.target_language_codes,
+        language_levels: form.language_levels,
         daily_review_words: form.daily_review_words.trim(),
         daily_cloze_words: form.daily_cloze_words.trim(),
         mastery_encounters: form.mastery_encounters.trim(),
@@ -487,10 +544,12 @@ export function useVocabuildaryDashboard() {
 
     try {
       const data = await api.updateSettings(payload);
+      authSessionCache.profile = data.user;
       setProfile(data.user);
-      setForm(settingsFormFromUser(data.user));
+      setForm((current) => settingsFormFromUser(data.user, current));
       setStatus({ kind: "success", text: "Settings saved" });
       await Promise.all([
+        loadLanguageSkills({ quiet: true }),
         loadLearningPlan({ quiet: true }),
         loadProgress({ quiet: true }),
         loadLearntWords({ quiet: true }),
@@ -1023,6 +1082,7 @@ export function useVocabuildaryDashboard() {
   const signOut = async () => {
     setStatus({ kind: "idle", text: "Signing out" });
     await logoutGatewayUser().catch(() => {});
+    clearAuthSessionCache();
     setAuthUser(null);
     setProfile(null);
     setReminders([]);

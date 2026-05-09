@@ -1,9 +1,18 @@
 "use client";
 
 import { Loader2, Save, ShieldCheck, SlidersHorizontal } from "lucide-react";
+import { formatNumber } from "@/lib/uiHelpers";
+
+function bandLabel(band) {
+  if (!band) return "Uses B1 default until set";
+  return `${formatNumber(band.min_frequency_rank)}-${formatNumber(band.max_frequency_rank)} rank`;
+}
 
 export function SettingsPanel({
   form,
+  languages = [],
+  skills = [],
+  levels = [],
   saving,
   configured,
   savedHint,
@@ -12,6 +21,46 @@ export function SettingsPanel({
   onFormChange,
 }) {
   const provider = form.notification_provider || "telegram";
+  const selectedLanguages = form.target_language_codes?.length
+    ? form.target_language_codes
+    : [form.target_language_code || "en"];
+  const languageRows = (languages.length
+    ? languages
+    : skills.map((skill) => skill.language).filter(Boolean)
+  ).filter((language) => language?.code);
+  const levelRows = levels.length
+    ? levels
+    : [
+        { code: "A1", name: "Beginner" },
+        { code: "A2", name: "Elementary" },
+        { code: "B1", name: "Intermediate" },
+        { code: "B2", name: "Upper Intermediate" },
+        { code: "C1", name: "Advanced" },
+        { code: "C2", name: "Proficient" },
+      ];
+  const skillsByLanguage = new Map(skills.map((skill) => [skill.language?.code, skill]));
+  const selectedLanguageRows = selectedLanguages.map((languageCode) => {
+    const language =
+      languageRows.find((item) => item.code === languageCode) ||
+      skillsByLanguage.get(languageCode)?.language || { code: languageCode, name: languageCode };
+    const skill = skillsByLanguage.get(languageCode);
+    return { language, skill };
+  });
+
+  const updateLanguages = (languageCode, checked) => {
+    if (!checked && selectedLanguages.length <= 1) return;
+    const next = checked
+      ? [...selectedLanguages, languageCode]
+      : selectedLanguages.filter((code) => code !== languageCode);
+    onFormChange("target_language_codes", [...new Set(next)]);
+  };
+
+  const updateLanguageLevel = (languageCode, levelCode) => {
+    onFormChange("language_levels", {
+      ...(form.language_levels || {}),
+      [languageCode]: levelCode,
+    });
+  };
 
   return (
     <section className="settings-panel">
@@ -79,15 +128,6 @@ export function SettingsPanel({
         </label>
         <div className="settings-subgrid">
           <label>
-            <span>Language</span>
-            <input
-              value={form.target_language_code}
-              onChange={(event) => onFormChange("target_language_code", event.target.value)}
-              autoComplete="off"
-              placeholder="en"
-            />
-          </label>
-          <label>
             <span>Review words</span>
             <input
               type="number"
@@ -117,6 +157,58 @@ export function SettingsPanel({
               onChange={(event) => onFormChange("mastery_encounters", event.target.value)}
             />
           </label>
+        </div>
+        <div className="language-reminder-editor">
+          <div className="form-divider compact-divider">
+            <span>Reminder languages and levels</span>
+          </div>
+          <div className="language-choice-grid">
+            {languageRows.map((language) => {
+              const checked = selectedLanguages.includes(language.code);
+              return (
+                <label className={`language-choice${checked ? " is-selected" : ""}`} key={language.code}>
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={(event) => updateLanguages(language.code, event.target.checked)}
+                  />
+                  <span>
+                    <strong>{language.code}</strong>
+                    {language.name}
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+          <div className="language-level-grid">
+            {selectedLanguageRows.map(({ language, skill }) => {
+              const activeLevel =
+                form.language_levels?.[language.code] ||
+                skill?.level?.level_code ||
+                "B1";
+              const activeBand =
+                skill?.frequency_bands?.find((band) => band.level_code === activeLevel) ||
+                skill?.frequency_band;
+              return (
+                <label className="language-level-row" key={language.code}>
+                  <span>
+                    {language.name || language.code}
+                    <small>{bandLabel(activeBand)}</small>
+                  </span>
+                  <select
+                    value={activeLevel}
+                    onChange={(event) => updateLanguageLevel(language.code, event.target.value)}
+                  >
+                    {levelRows.map((level) => (
+                      <option key={level.code} value={level.code}>
+                        {level.code} - {level.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              );
+            })}
+          </div>
         </div>
         <label>
           <span>Review intervals</span>

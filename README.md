@@ -9,6 +9,22 @@ npm install
 npm run dev
 ```
 
+The local dev server runs at `http://localhost:3001`.
+
+## Docker
+
+The sibling `vocabuildary` repo owns the local compose stack for the API and
+this UI:
+
+```bash
+cd ../vocabuildary
+docker compose up --build
+```
+
+It builds this app with local-dev auth enabled and serves it at
+`http://localhost:3001` by default. Set `VOCABUILDARY_UI_PORT` before running
+compose if you want another host port.
+
 The app talks to API Get Away directly with browser credentials. By default it
 targets:
 

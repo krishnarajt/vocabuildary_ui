@@ -20,6 +20,1115 @@
   --shadow-lift: 0 18px 40px rgba(18, 116, 107, 0.18);
 }
 
+/* Library refresh */
+:root {
+  --background: #e9efea;
+  --brass: #aa7a2d;
+  --brass-soft: rgba(170, 122, 45, 0.16);
+  --clay: #8f5547;
+  --ink: #172024;
+  --leaf: #1f5f4b;
+  --maize: #c79b45;
+  --muted: #69706c;
+  --paper: #f7f1e5;
+  --paper-strong: #fffaf0;
+  --rose: #8f2f3f;
+  --rule: rgba(53, 42, 30, 0.16);
+  --surface: rgba(255, 250, 240, 0.92);
+  --surface-muted: rgba(243, 234, 218, 0.78);
+  --walnut: #3f2b1f;
+  --wine: #6f2638;
+  --shadow-soft: 0 18px 46px rgba(39, 33, 24, 0.13);
+  --shadow-lift: 0 18px 36px rgba(31, 95, 75, 0.2);
+}
+
+html {
+  background: #dfe7e0;
+}
+
+body {
+  background:
+    radial-gradient(circle at 12% 9%, rgba(31, 95, 75, 0.14), transparent 28%),
+    radial-gradient(circle at 88% 4%, rgba(111, 38, 56, 0.1), transparent 26%),
+    linear-gradient(180deg, #edf3ef 0%, #dfe9e4 48%, #d8e3de 100%);
+  color: var(--ink);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  right: -88px;
+  top: 96px;
+  z-index: 0;
+  width: min(48vw, 640px);
+  aspect-ratio: 960 / 560;
+  pointer-events: none;
+  background: url("/library-etching.svg") center / contain no-repeat;
+  opacity: 0.12;
+  mix-blend-mode: multiply;
+}
+
+.library-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(63, 43, 31, 0.035) 1px, transparent 1px),
+    linear-gradient(rgba(63, 43, 31, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(to bottom, black, transparent 78%);
+}
+
+.paper-grain {
+  z-index: 0;
+  opacity: 0.18;
+  background-image:
+    radial-gradient(circle at 25% 20%, rgba(63, 43, 31, 0.08) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 80% 70%, rgba(31, 95, 75, 0.07) 0 1px, transparent 1.6px);
+  background-size: 34px 30px, 46px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 86%);
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(100% - 48px, 1500px);
+  min-height: 100vh;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0 auto;
+  padding: 28px 0 56px;
+}
+
+.app-header {
+  align-items: flex-start;
+  padding: 8px 0 18px;
+}
+
+.brand-lockup {
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-lockup h1,
+h1 {
+  color: var(--ink);
+  font-size: clamp(3.35rem, 8vw, 7.4rem);
+  font-weight: 700;
+  line-height: 0.8;
+  text-wrap: balance;
+}
+
+.eyebrow {
+  color: #116f61;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.24em;
+}
+
+.header-actions {
+  gap: 12px;
+  padding-top: 16px;
+}
+
+.user-chip,
+.status-pill {
+  min-height: 46px;
+  border-color: rgba(63, 43, 31, 0.12);
+  background: rgba(255, 250, 240, 0.9);
+  box-shadow: 0 14px 30px rgba(39, 33, 24, 0.08);
+}
+
+.status-pill {
+  color: #116f61;
+}
+
+.nav-bookrail {
+  position: sticky;
+  top: 12px;
+  z-index: 8;
+  border: 1px solid rgba(63, 43, 31, 0.11);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(255, 250, 240, 0.94), rgba(247, 241, 229, 0.92)),
+    linear-gradient(90deg, rgba(31, 95, 75, 0.08), rgba(170, 122, 45, 0.08));
+  box-shadow: 0 18px 42px rgba(39, 33, 24, 0.1);
+  padding: 10px;
+  backdrop-filter: blur(16px);
+}
+
+.dashboard-nav {
+  position: static;
+  top: auto;
+  z-index: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+.dashboard-nav a {
+  min-height: 46px;
+  border-color: rgba(63, 43, 31, 0.11);
+  background: rgba(255, 252, 246, 0.72);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 860;
+  box-shadow: inset 0 -2px 0 rgba(63, 43, 31, 0.035);
+}
+
+.dashboard-nav a:hover,
+.dashboard-nav a[aria-current="page"] {
+  border-color: rgba(31, 95, 75, 0.32);
+  background: rgba(31, 95, 75, 0.09);
+  color: #164b3d;
+}
+
+.dashboard-nav a[aria-current="page"] {
+  box-shadow: inset 0 -3px 0 var(--brass);
+}
+
+.page-stage {
+  display: grid;
+  gap: 22px;
+}
+
+.today-hero,
+.settings-panel,
+.identity-panel,
+.learning-panel,
+.progress-panel,
+.learnt-panel,
+.history-panel,
+.timeline-panel,
+.books-panel,
+.imports-panel,
+.languages-panel,
+.skills-panel,
+.word-catalog-panel,
+.reminder-slots-panel {
+  border-color: rgba(63, 43, 31, 0.13);
+  background:
+    linear-gradient(135deg, rgba(255, 250, 240, 0.96), rgba(244, 237, 224, 0.9)),
+    var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.today-hero {
+  isolation: isolate;
+  min-height: 560px;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(255, 250, 240, 0.98), rgba(245, 238, 225, 0.86)),
+    radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.74), transparent 36%);
+}
+
+.today-hero::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  z-index: -1;
+  border: 1px solid rgba(170, 122, 45, 0.12);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.today-hero::after {
+  content: "";
+  position: absolute;
+  right: 36px;
+  bottom: 20px;
+  z-index: -1;
+  width: min(42vw, 520px);
+  aspect-ratio: 960 / 560;
+  background: url("/library-etching.svg") center / contain no-repeat;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.today-word-stage {
+  grid-template-columns: minmax(210px, 0.8fr) minmax(320px, 1.35fr) minmax(210px, 0.8fr);
+  min-height: 440px;
+}
+
+.today-word-core h2 {
+  max-width: 8.5em;
+  font-size: clamp(4.8rem, 9.4vw, 9.4rem);
+  line-height: 0.82;
+  text-wrap: balance;
+}
+
+.today-word-core > span,
+.meaning-orbit div span {
+  border-color: rgba(31, 95, 75, 0.22);
+  background: rgba(31, 95, 75, 0.06);
+  color: #116f61;
+}
+
+.meaning-orbit {
+  border: 0;
+  border-top: 1px solid rgba(63, 43, 31, 0.14);
+  border-radius: 0;
+  background: transparent;
+  padding: 15px 0 0;
+}
+
+.meaning-orbit p {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 760;
+}
+
+.meaning-orbit strong,
+.hero-note,
+.hero-error,
+.stat-label,
+.panel-note,
+.settings-form label span,
+.language-form label span,
+.catalog-word-card dt,
+.skill-summary span,
+.quiz-progress span {
+  color: var(--muted);
+  letter-spacing: 0.16em;
+}
+
+.today-hero-footer {
+  border-top-color: rgba(63, 43, 31, 0.12);
+}
+
+.primary-button {
+  background: #1f5f4b;
+  box-shadow: 0 14px 28px rgba(31, 95, 75, 0.22);
+}
+
+.primary-button:hover {
+  background: #174b3b;
+}
+
+.icon-button,
+.scroll-button {
+  border-color: rgba(63, 43, 31, 0.13);
+  background: rgba(255, 250, 240, 0.88);
+}
+
+.icon-button:hover,
+.scroll-button:hover {
+  border-color: rgba(170, 122, 45, 0.38);
+  color: #164b3d;
+}
+
+.stats-grid,
+.two-column-grid,
+.learning-grid,
+.catalog-grid,
+.workspace-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.two-column-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.82fr);
+}
+
+.two-column-grid.wide-left {
+  grid-template-columns: minmax(0, 1.22fr) minmax(320px, 0.78fr);
+}
+
+.stat-tile,
+.language-row,
+.catalog-word-card,
+.skill-summary article,
+.quiz-progress,
+.quiz-question,
+.book-row,
+.progress-card,
+.learnt-card,
+.history-card,
+.plan-word-card,
+.answer-reveal,
+.context-strip {
+  border-color: rgba(63, 43, 31, 0.11);
+  background: rgba(255, 252, 246, 0.72);
+}
+
+.stat-icon {
+  background: rgba(31, 95, 75, 0.08);
+  color: var(--leaf);
+}
+
+.stat-icon.is-brass {
+  background: var(--brass-soft);
+  color: #7d571d;
+}
+
+.stat-icon.is-wine {
+  background: rgba(111, 38, 56, 0.1);
+  color: var(--wine);
+}
+
+.stat-icon.is-ink {
+  background: rgba(23, 32, 36, 0.08);
+  color: var(--ink);
+}
+
+.stat-value,
+.panel-heading h2,
+.quiz-heading h3,
+.catalog-word-title h3,
+.book-main h3,
+.progress-main h3,
+.learnt-title h3,
+.plan-word-card h3 {
+  color: var(--ink);
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+  font-weight: 700;
+}
+
+.panel-heading h2 {
+  font-size: clamp(1.7rem, 3.2vw, 2.55rem);
+}
+
+.settings-form input,
+.settings-form select,
+.settings-form textarea,
+.plan-editor select,
+.language-form input,
+.catalog-toolbar select,
+.slot-row input,
+.search-field,
+.history-controls input {
+  border-color: rgba(63, 43, 31, 0.14);
+  background: rgba(255, 252, 246, 0.82);
+}
+
+.search-field input {
+  background: transparent;
+}
+
+.toggle-row,
+.book-learning-toggle,
+.check-row,
+.quiz-option,
+.skill-tab,
+.level-button,
+.chunk-button {
+  border-color: rgba(63, 43, 31, 0.12);
+  background: rgba(255, 252, 246, 0.72);
+}
+
+.level-button.is-active,
+.quiz-option.is-selected,
+.skill-tab.is-active {
+  border-color: rgba(31, 95, 75, 0.34);
+  background: rgba(31, 95, 75, 0.1);
+  color: #164b3d;
+}
+
+.login-shell {
+  align-items: center;
+  justify-items: start;
+  padding: clamp(22px, 6vw, 76px);
+}
+
+.login-panel {
+  width: min(760px, 100%);
+  gap: 20px;
+  border-color: rgba(63, 43, 31, 0.13);
+  background:
+    linear-gradient(135deg, rgba(255, 250, 240, 0.96), rgba(244, 237, 224, 0.9)),
+    url("/library-etching.svg") right 10% bottom 4% / 58% auto no-repeat;
+  box-shadow: 0 24px 70px rgba(39, 33, 24, 0.16);
+}
+
+.login-panel h1 {
+  font-size: clamp(4.2rem, 14vw, 8.1rem);
+  line-height: 0.82;
+}
+
+.login-copy {
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.modal-panel {
+  background:
+    linear-gradient(135deg, rgba(255, 250, 240, 0.98), rgba(244, 237, 224, 0.96)),
+    var(--paper-strong);
+}
+
+@media (max-width: 980px) {
+  .app-shell {
+    width: min(100% - 28px, 1500px);
+    padding-top: 18px;
+  }
+
+  .brand-lockup h1,
+  h1 {
+    font-size: clamp(3.2rem, 14vw, 5.4rem);
+  }
+
+  .today-word-stage,
+  .two-column-grid,
+  .two-column-grid.wide-left,
+  .learning-grid,
+  .catalog-grid,
+  .workspace-grid,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .today-word-stage {
+    grid-template-areas:
+      "core"
+      "meaning"
+      "example"
+      "details";
+    min-height: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .app-shell {
+    width: min(100% - 20px, 1500px);
+    gap: 16px;
+    padding-bottom: 32px;
+  }
+
+  .app-header {
+    gap: 12px;
+  }
+
+  .header-actions {
+    padding-top: 0;
+  }
+
+  .nav-bookrail {
+    top: 6px;
+    padding: 8px;
+  }
+
+  .dashboard-nav a {
+    min-height: 42px;
+    padding: 0 10px;
+  }
+
+  .today-hero,
+  .settings-panel,
+  .identity-panel,
+  .learning-panel,
+  .progress-panel,
+  .learnt-panel,
+  .history-panel,
+  .timeline-panel,
+  .books-panel,
+  .imports-panel,
+  .languages-panel,
+  .skills-panel,
+  .word-catalog-panel,
+  .reminder-slots-panel {
+    padding: 18px;
+  }
+
+  .today-word-core h2 {
+    font-size: clamp(3.3rem, 19vw, 5rem);
+  }
+
+  .login-shell {
+    justify-items: center;
+    padding: 16px;
+  }
+
+  .login-panel h1 {
+    font-size: clamp(3.4rem, 22vw, 5rem);
+  }
+}
+
+/* True final compact pass. Keep this last so older display styles cannot win. */
+html {
+  font-size: 13px;
+}
+
+body {
+  font-size: 0.92rem;
+}
+
+h1,
+h2,
+h3 {
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: clamp(1.35rem, 2vw, 2.05rem);
+  line-height: 1.05;
+}
+
+.app-shell {
+  width: min(100% - 32px, 1280px);
+  gap: 16px;
+  padding: 18px 0 36px;
+}
+
+.app-header {
+  align-items: center;
+  gap: 16px;
+  padding: 2px 0 6px;
+}
+
+.brand-lockup h1 {
+  font-size: clamp(2.05rem, 3.6vw, 3.8rem);
+  line-height: 0.95;
+}
+
+.eyebrow {
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+}
+
+.header-actions {
+  gap: 6px;
+  padding-top: 0;
+}
+
+.user-chip,
+.status-pill {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 0.82rem;
+}
+
+.user-chip svg,
+.status-pill svg,
+.dashboard-nav a svg {
+  width: 15px;
+  height: 15px;
+}
+
+.icon-button {
+  min-width: 38px;
+  min-height: 38px;
+}
+
+.nav-bookrail {
+  top: 6px;
+  padding: 7px;
+}
+
+.dashboard-nav {
+  gap: 6px;
+}
+
+.dashboard-nav a {
+  min-height: 36px;
+  gap: 5px;
+  padding: 0 10px;
+  font-size: 0.82rem;
+}
+
+.page-stage,
+.stats-grid,
+.two-column-grid,
+.learning-grid,
+.catalog-grid,
+.workspace-grid {
+  gap: 14px;
+}
+
+.today-hero,
+.settings-panel,
+.identity-panel,
+.learning-panel,
+.progress-panel,
+.learnt-panel,
+.history-panel,
+.timeline-panel,
+.books-panel,
+.imports-panel,
+.languages-panel,
+.skills-panel,
+.word-catalog-panel,
+.reminder-slots-panel {
+  padding: 18px;
+}
+
+.today-hero {
+  min-height: 380px;
+}
+
+.today-word-stage {
+  min-height: 290px;
+  grid-template-columns: minmax(160px, 0.72fr) minmax(220px, 1.1fr) minmax(160px, 0.72fr);
+}
+
+.today-word-core h2 {
+  max-width: 10em;
+  font-size: clamp(2.75rem, 5vw, 5.2rem);
+  line-height: 0.9;
+}
+
+.today-word-core > span,
+.meaning-orbit div span,
+.stat-label,
+.panel-note,
+.settings-form label span,
+.language-form label span,
+.catalog-word-card dt,
+.skill-summary span,
+.quiz-progress span {
+  font-size: 0.64rem;
+  letter-spacing: 0.11em;
+}
+
+.meaning-orbit p,
+.hero-note,
+.hero-error,
+.settings-form input,
+.settings-form select,
+.settings-form textarea,
+.plan-editor select,
+.language-form input,
+.catalog-toolbar select,
+.slot-row input,
+.search-field,
+.history-controls input,
+.primary-button,
+.secondary-button,
+.ghost-button,
+.toggle-row,
+.book-learning-toggle,
+.check-row,
+.quiz-option,
+.skill-tab,
+.level-button,
+.chunk-button {
+  font-size: 0.86rem;
+}
+
+.panel-heading h2 {
+  font-size: clamp(1.2rem, 1.9vw, 1.6rem);
+}
+
+.stat-tile,
+.language-row,
+.catalog-word-card,
+.skill-summary article,
+.quiz-progress,
+.quiz-question,
+.book-row,
+.progress-card,
+.learnt-card,
+.history-card,
+.plan-word-card,
+.answer-reveal,
+.context-strip {
+  padding: 14px;
+}
+
+.stat-value {
+  font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+}
+
+.catalog-word-title h3,
+.book-main h3,
+.progress-main h3,
+.learnt-title h3,
+.plan-word-card h3,
+.quiz-heading h3,
+.recent-list h3 {
+  font-size: clamp(1.05rem, 1.55vw, 1.3rem);
+}
+
+.hero-panel::after {
+  font-size: clamp(4rem, 10vw, 8rem);
+}
+
+.login-shell {
+  padding: clamp(18px, 4vw, 48px);
+}
+
+.login-panel {
+  width: min(620px, 100%);
+  gap: 14px;
+  padding: clamp(24px, 4.2vw, 40px);
+  overflow: hidden;
+}
+
+.hero-mark {
+  width: 48px;
+  height: 48px;
+}
+
+.login-panel h1 {
+  max-width: 100%;
+  font-size: clamp(2.45rem, 5vw, 4rem);
+  line-height: 0.98;
+  overflow-wrap: normal;
+}
+
+.login-copy {
+  max-width: 52ch;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.login-button {
+  min-height: 48px;
+  max-width: 100%;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 980px) {
+  html {
+    font-size: 12.5px;
+  }
+
+  .app-shell {
+    width: min(100% - 24px, 1280px);
+    padding-top: 12px;
+  }
+
+  .brand-lockup h1 {
+    font-size: clamp(1.8rem, 7vw, 2.85rem);
+  }
+
+  .today-word-stage,
+  .two-column-grid,
+  .two-column-grid.wide-left,
+  .learning-grid,
+  .catalog-grid,
+  .workspace-grid,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .today-word-core h2 {
+    font-size: clamp(2.45rem, 10vw, 4.2rem);
+  }
+}
+
+@media (max-width: 620px) {
+  html {
+    font-size: 12px;
+  }
+
+  .app-shell {
+    width: min(100% - 16px, 1280px);
+    gap: 10px;
+    padding-bottom: 22px;
+  }
+
+  .brand-lockup h1 {
+    font-size: clamp(1.65rem, 10vw, 2.55rem);
+  }
+
+  .dashboard-nav a {
+    min-height: 32px;
+    padding: 0 9px;
+    font-size: 0.78rem;
+  }
+
+  .today-hero,
+  .settings-panel,
+  .identity-panel,
+  .learning-panel,
+  .progress-panel,
+  .learnt-panel,
+  .history-panel,
+  .timeline-panel,
+  .books-panel,
+  .imports-panel,
+  .languages-panel,
+  .skills-panel,
+  .word-catalog-panel,
+  .reminder-slots-panel {
+    padding: 14px;
+  }
+
+  .today-word-core h2 {
+    font-size: clamp(2.3rem, 15vw, 3.6rem);
+  }
+
+  .login-panel h1 {
+    font-size: clamp(2.2rem, 13vw, 3.2rem);
+  }
+}
+
+/* Compact scale pass: the library mood should feel refined, not oversized. */
+html {
+  font-size: 15px;
+}
+
+body {
+  font-size: 0.92rem;
+}
+
+h1 {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.45rem, 2.2vw, 2.15rem);
+  line-height: 1.02;
+}
+
+h2 {
+  line-height: 1.05;
+}
+
+.app-shell {
+  width: min(100% - 44px, 1380px);
+  gap: 18px;
+  padding: 20px 0 42px;
+}
+
+.app-header {
+  gap: 18px;
+  padding: 4px 0 8px;
+}
+
+.brand-lockup h1 {
+  font-size: clamp(2rem, 4.2vw, 4.35rem);
+  line-height: 0.9;
+}
+
+.eyebrow {
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+}
+
+.header-actions {
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.user-chip,
+.status-pill {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 0.82rem;
+}
+
+.icon-button {
+  min-height: 38px;
+  min-width: 38px;
+}
+
+.nav-bookrail {
+  top: 8px;
+  padding: 8px;
+}
+
+.dashboard-nav {
+  gap: 7px;
+}
+
+.dashboard-nav a {
+  min-height: 36px;
+  gap: 6px;
+  padding: 0 10px;
+  font-size: 0.78rem;
+}
+
+.page-stage {
+  gap: 16px;
+}
+
+.today-hero,
+.settings-panel,
+.identity-panel,
+.learning-panel,
+.progress-panel,
+.learnt-panel,
+.history-panel,
+.timeline-panel,
+.books-panel,
+.imports-panel,
+.languages-panel,
+.skills-panel,
+.word-catalog-panel,
+.reminder-slots-panel {
+  padding: 22px;
+}
+
+.today-hero {
+  min-height: 420px;
+}
+
+.today-word-stage {
+  min-height: 330px;
+  grid-template-columns: minmax(180px, 0.7fr) minmax(280px, 1.2fr) minmax(180px, 0.7fr);
+}
+
+.today-word-core h2 {
+  max-width: 9.5em;
+  font-size: clamp(3rem, 6.1vw, 6.2rem);
+  line-height: 0.86;
+}
+
+.today-word-core > span,
+.meaning-orbit div span,
+.stat-label,
+.panel-note,
+.settings-form label span,
+.language-form label span,
+.catalog-word-card dt,
+.skill-summary span,
+.quiz-progress span {
+  font-size: 0.64rem;
+  letter-spacing: 0.13em;
+}
+
+.meaning-orbit p,
+.hero-note,
+.hero-error,
+.settings-form input,
+.settings-form select,
+.settings-form textarea,
+.plan-editor select,
+.language-form input,
+.catalog-toolbar select,
+.slot-row input,
+.search-field,
+.history-controls input,
+.primary-button,
+.secondary-button,
+.ghost-button {
+  font-size: 0.86rem;
+}
+
+.panel-heading h2 {
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+}
+
+.stat-tile,
+.language-row,
+.catalog-word-card,
+.skill-summary article,
+.quiz-progress,
+.quiz-question,
+.book-row,
+.progress-card,
+.learnt-card,
+.history-card,
+.plan-word-card,
+.answer-reveal,
+.context-strip {
+  padding: 14px;
+}
+
+.stat-value {
+  font-size: clamp(1.45rem, 2.8vw, 2.15rem);
+}
+
+.catalog-word-title h3,
+.book-main h3,
+.progress-main h3,
+.learnt-title h3,
+.plan-word-card h3,
+.quiz-heading h3 {
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+}
+
+.login-shell {
+  padding: clamp(18px, 4vw, 48px);
+}
+
+.login-panel {
+  width: min(650px, 100%);
+  gap: 16px;
+  padding: clamp(24px, 4.5vw, 42px);
+}
+
+.hero-mark {
+  width: 48px;
+  height: 48px;
+}
+
+.login-panel h1 {
+  max-width: 100%;
+  font-size: clamp(2.7rem, 7vw, 4.6rem);
+  line-height: 0.9;
+}
+
+.login-copy {
+  max-width: 54ch;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.login-button {
+  min-height: 50px;
+  max-width: 100%;
+}
+
+@media (max-width: 980px) {
+  .app-shell {
+    width: min(100% - 28px, 1380px);
+    padding-top: 16px;
+  }
+
+  .brand-lockup h1 {
+    font-size: clamp(1.9rem, 9vw, 3.4rem);
+  }
+
+  .today-word-core h2 {
+    font-size: clamp(2.8rem, 12vw, 5.2rem);
+  }
+}
+
+@media (max-width: 620px) {
+  html {
+    font-size: 14px;
+  }
+
+  .app-shell {
+    width: min(100% - 18px, 1380px);
+    gap: 12px;
+    padding-bottom: 26px;
+  }
+
+  .app-header {
+    padding-top: 0;
+  }
+
+  .brand-lockup h1 {
+    font-size: clamp(1.75rem, 10vw, 2.9rem);
+  }
+
+  .dashboard-nav a {
+    min-height: 34px;
+    padding: 0 9px;
+    font-size: 0.76rem;
+  }
+
+  .today-hero,
+  .settings-panel,
+  .identity-panel,
+  .learning-panel,
+  .progress-panel,
+  .learnt-panel,
+  .history-panel,
+  .timeline-panel,
+  .books-panel,
+  .imports-panel,
+  .languages-panel,
+  .skills-panel,
+  .word-catalog-panel,
+  .reminder-slots-panel {
+    padding: 16px;
+  }
+
+  .today-word-core h2 {
+    font-size: clamp(2.7rem, 16vw, 4.2rem);
+  }
+
+  .login-panel h1 {
+    font-size: clamp(2.45rem, 15vw, 3.7rem);
+  }
+}
+
 * {
   box-sizing: border-box;
 }
@@ -2408,5 +3517,1177 @@ button:focus-visible {
   .progress-meter strong,
   .progress-facts {
     text-align: left;
+  }
+}
+
+/* Final library overrides: keep these after the legacy dashboard styles. */
+:root {
+  --background: #e9efea;
+  --brass: #aa7a2d;
+  --brass-soft: rgba(170, 122, 45, 0.16);
+  --clay: #8f5547;
+  --ink: #172024;
+  --leaf: #1f5f4b;
+  --maize: #c79b45;
+  --muted: #69706c;
+  --paper: #f7f1e5;
+  --paper-strong: #fffaf0;
+  --rose: #8f2f3f;
+  --rule: rgba(53, 42, 30, 0.16);
+  --surface: rgba(255, 250, 240, 0.92);
+  --surface-muted: rgba(243, 234, 218, 0.78);
+  --walnut: #3f2b1f;
+  --wine: #6f2638;
+  --shadow-soft: 0 18px 46px rgba(39, 33, 24, 0.13);
+  --shadow-lift: 0 18px 36px rgba(31, 95, 75, 0.2);
+}
+
+html {
+  background: #dfe7e0;
+}
+
+body {
+  background:
+    radial-gradient(circle at 12% 9%, rgba(31, 95, 75, 0.14), transparent 28%),
+    radial-gradient(circle at 88% 4%, rgba(111, 38, 56, 0.1), transparent 26%),
+    linear-gradient(180deg, #edf3ef 0%, #dfe9e4 48%, #d8e3de 100%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  right: -88px;
+  top: 96px;
+  z-index: 0;
+  width: min(48vw, 640px);
+  aspect-ratio: 960 / 560;
+  pointer-events: none;
+  background: url("/library-etching.svg") center / contain no-repeat;
+  opacity: 0.12;
+  mix-blend-mode: multiply;
+}
+
+.library-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(63, 43, 31, 0.035) 1px, transparent 1px),
+    linear-gradient(rgba(63, 43, 31, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(to bottom, black, transparent 78%);
+}
+
+.paper-grain {
+  z-index: 0;
+  opacity: 0.18;
+  background-image:
+    radial-gradient(circle at 25% 20%, rgba(63, 43, 31, 0.08) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 80% 70%, rgba(31, 95, 75, 0.07) 0 1px, transparent 1.6px);
+  background-size: 34px 30px, 46px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 86%);
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(100% - 48px, 1500px);
+  min-height: 100vh;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0 auto;
+  padding: 28px 0 56px;
+}
+
+.app-header {
+  align-items: flex-start;
+  padding: 8px 0 18px;
+}
+
+.brand-lockup {
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-lockup h1,
+h1 {
+  color: var(--ink);
+  font-size: clamp(3.35rem, 8vw, 7.4rem);
+  font-weight: 700;
+  line-height: 0.8;
+  text-wrap: balance;
+}
+
+.eyebrow {
+  color: #116f61;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.24em;
+}
+
+.header-actions {
+  gap: 12px;
+  padding-top: 16px;
+}
+
+.user-chip,
+.status-pill {
+  min-height: 46px;
+  border-color: rgba(63, 43, 31, 0.12);
+  background: rgba(255, 250, 240, 0.9);
+  box-shadow: 0 14px 30px rgba(39, 33, 24, 0.08);
+}
+
+.status-pill {
+  color: #116f61;
+}
+
+.nav-bookrail {
+  position: sticky;
+  top: 12px;
+  z-index: 8;
+  border: 1px solid rgba(63, 43, 31, 0.11);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(255, 250, 240, 0.94), rgba(247, 241, 229, 0.92)),
+    linear-gradient(90deg, rgba(31, 95, 75, 0.08), rgba(170, 122, 45, 0.08));
+  box-shadow: 0 18px 42px rgba(39, 33, 24, 0.1);
+  padding: 10px;
+  backdrop-filter: blur(16px);
+}
+
+.dashboard-nav {
+  position: static;
+  top: auto;
+  z-index: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+.dashboard-nav a {
+  min-height: 46px;
+  border-color: rgba(63, 43, 31, 0.11);
+  background: rgba(255, 252, 246, 0.72);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 860;
+  box-shadow: inset 0 -2px 0 rgba(63, 43, 31, 0.035);
+}
+
+.dashboard-nav a:hover,
+.dashboard-nav a[aria-current="page"] {
+  border-color: rgba(31, 95, 75, 0.32);
+  background: rgba(31, 95, 75, 0.09);
+  color: #164b3d;
+}
+
+.dashboard-nav a[aria-current="page"] {
+  box-shadow: inset 0 -3px 0 var(--brass);
+}
+
+.page-stage {
+  display: grid;
+  gap: 22px;
+}
+
+.today-hero,
+.settings-panel,
+.identity-panel,
+.learning-panel,
+.progress-panel,
+.learnt-panel,
+.history-panel,
+.timeline-panel,
+.books-panel,
+.imports-panel,
+.languages-panel,
+.skills-panel,
+.word-catalog-panel,
+.reminder-slots-panel {
+  border-color: rgba(63, 43, 31, 0.13);
+  background:
+    linear-gradient(135deg, rgba(255, 250, 240, 0.96), rgba(244, 237, 224, 0.9)),
+    var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.today-hero {
+  isolation: isolate;
+  min-height: 560px;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(255, 250, 240, 0.98), rgba(245, 238, 225, 0.86)),
+    radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.74), transparent 36%);
+}
+
+.today-hero::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  z-index: -1;
+  border: 1px solid rgba(170, 122, 45, 0.12);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.today-hero::after {
+  content: "";
+  position: absolute;
+  right: 36px;
+  bottom: 20px;
+  z-index: -1;
+  width: min(42vw, 520px);
+  aspect-ratio: 960 / 560;
+  background: url("/library-etching.svg") center / contain no-repeat;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.today-word-stage {
+  grid-template-columns: minmax(210px, 0.8fr) minmax(320px, 1.35fr) minmax(210px, 0.8fr);
+  min-height: 440px;
+}
+
+.today-word-core h2 {
+  max-width: 8.5em;
+  font-size: clamp(4.8rem, 9.4vw, 9.4rem);
+  line-height: 0.82;
+  text-wrap: balance;
+}
+
+.today-word-core > span,
+.meaning-orbit div span {
+  border-color: rgba(31, 95, 75, 0.22);
+  background: rgba(31, 95, 75, 0.06);
+  color: #116f61;
+}
+
+.meaning-orbit {
+  border: 0;
+  border-top: 1px solid rgba(63, 43, 31, 0.14);
+  border-radius: 0;
+  background: transparent;
+  padding: 15px 0 0;
+}
+
+.meaning-orbit p {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 760;
+}
+
+.meaning-orbit strong,
+.hero-note,
+.hero-error,
+.stat-label,
+.panel-note,
+.settings-form label span,
+.language-form label span,
+.catalog-word-card dt,
+.skill-summary span,
+.quiz-progress span {
+  color: var(--muted);
+  letter-spacing: 0.16em;
+}
+
+.today-hero-footer {
+  border-top-color: rgba(63, 43, 31, 0.12);
+}
+
+.primary-button {
+  background: #1f5f4b;
+  box-shadow: 0 14px 28px rgba(31, 95, 75, 0.22);
+}
+
+.primary-button:hover {
+  background: #174b3b;
+}
+
+.icon-button,
+.scroll-button {
+  border-color: rgba(63, 43, 31, 0.13);
+  background: rgba(255, 250, 240, 0.88);
+}
+
+.icon-button:hover,
+.scroll-button:hover {
+  border-color: rgba(170, 122, 45, 0.38);
+  color: #164b3d;
+}
+
+.stats-grid,
+.two-column-grid,
+.learning-grid,
+.catalog-grid,
+.workspace-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.two-column-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.82fr);
+}
+
+.two-column-grid.wide-left {
+  grid-template-columns: minmax(0, 1.22fr) minmax(320px, 0.78fr);
+}
+
+.stat-tile,
+.language-row,
+.catalog-word-card,
+.skill-summary article,
+.quiz-progress,
+.quiz-question,
+.book-row,
+.progress-card,
+.learnt-card,
+.history-card,
+.plan-word-card,
+.answer-reveal,
+.context-strip {
+  border-color: rgba(63, 43, 31, 0.11);
+  background: rgba(255, 252, 246, 0.72);
+}
+
+.stat-icon {
+  background: rgba(31, 95, 75, 0.08);
+  color: var(--leaf);
+}
+
+.stat-icon.is-brass {
+  background: var(--brass-soft);
+  color: #7d571d;
+}
+
+.stat-icon.is-wine {
+  background: rgba(111, 38, 56, 0.1);
+  color: var(--wine);
+}
+
+.stat-icon.is-ink {
+  background: rgba(23, 32, 36, 0.08);
+  color: var(--ink);
+}
+
+.stat-value,
+.panel-heading h2,
+.quiz-heading h3,
+.catalog-word-title h3,
+.book-main h3,
+.progress-main h3,
+.learnt-title h3,
+.plan-word-card h3 {
+  color: var(--ink);
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+  font-weight: 700;
+}
+
+.panel-heading h2 {
+  font-size: clamp(1.7rem, 3.2vw, 2.55rem);
+}
+
+.settings-form input,
+.settings-form select,
+.settings-form textarea,
+.plan-editor select,
+.language-form input,
+.catalog-toolbar select,
+.slot-row input,
+.search-field,
+.history-controls input {
+  border-color: rgba(63, 43, 31, 0.14);
+  background: rgba(255, 252, 246, 0.82);
+}
+
+.search-field input {
+  background: transparent;
+}
+
+.toggle-row,
+.book-learning-toggle,
+.check-row,
+.quiz-option,
+.skill-tab,
+.level-button,
+.chunk-button {
+  border-color: rgba(63, 43, 31, 0.12);
+  background: rgba(255, 252, 246, 0.72);
+}
+
+.level-button.is-active,
+.quiz-option.is-selected,
+.skill-tab.is-active {
+  border-color: rgba(31, 95, 75, 0.34);
+  background: rgba(31, 95, 75, 0.1);
+  color: #164b3d;
+}
+
+.login-shell {
+  align-items: center;
+  justify-items: start;
+  padding: clamp(22px, 6vw, 76px);
+}
+
+.login-panel {
+  width: min(760px, 100%);
+  gap: 20px;
+  border-color: rgba(63, 43, 31, 0.13);
+  background:
+    linear-gradient(135deg, rgba(255, 250, 240, 0.96), rgba(244, 237, 224, 0.9)),
+    url("/library-etching.svg") right 10% bottom 4% / 58% auto no-repeat;
+  box-shadow: 0 24px 70px rgba(39, 33, 24, 0.16);
+}
+
+.login-panel h1 {
+  font-size: clamp(4.2rem, 14vw, 8.1rem);
+  line-height: 0.82;
+}
+
+.login-copy {
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.modal-panel {
+  background:
+    linear-gradient(135deg, rgba(255, 250, 240, 0.98), rgba(244, 237, 224, 0.96)),
+    var(--paper-strong);
+}
+
+@media (max-width: 980px) {
+  .app-shell {
+    width: min(100% - 28px, 1500px);
+    padding-top: 18px;
+  }
+
+  .brand-lockup h1,
+  h1 {
+    font-size: clamp(3.2rem, 14vw, 5.4rem);
+  }
+
+  .today-word-stage,
+  .two-column-grid,
+  .two-column-grid.wide-left,
+  .learning-grid,
+  .catalog-grid,
+  .workspace-grid,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .today-word-stage {
+    grid-template-areas:
+      "core"
+      "meaning"
+      "example"
+      "details";
+    min-height: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .app-shell {
+    width: min(100% - 20px, 1500px);
+    gap: 16px;
+    padding-bottom: 32px;
+  }
+
+  .app-header {
+    gap: 12px;
+  }
+
+  .header-actions {
+    padding-top: 0;
+  }
+
+  .nav-bookrail {
+    top: 6px;
+    padding: 8px;
+  }
+
+  .dashboard-nav a {
+    min-height: 42px;
+    padding: 0 10px;
+  }
+
+  .today-hero,
+  .settings-panel,
+  .identity-panel,
+  .learning-panel,
+  .progress-panel,
+  .learnt-panel,
+  .history-panel,
+  .timeline-panel,
+  .books-panel,
+  .imports-panel,
+  .languages-panel,
+  .skills-panel,
+  .word-catalog-panel,
+  .reminder-slots-panel {
+    padding: 18px;
+  }
+
+  .today-word-core h2 {
+    font-size: clamp(3.3rem, 19vw, 5rem);
+  }
+
+  .login-shell {
+    justify-items: center;
+    padding: 16px;
+  }
+
+  .login-panel h1 {
+    font-size: clamp(3.4rem, 22vw, 5rem);
+  }
+}
+
+/* True final compact pass. This one is intentionally last. */
+html {
+  font-size: 12px;
+}
+
+body {
+  font-size: 0.88rem;
+}
+
+h1,
+h2,
+h3 {
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: clamp(1.25rem, 1.8vw, 1.8rem);
+  line-height: 1.05;
+}
+
+.app-shell {
+  width: min(100% - 32px, 1280px);
+  gap: 14px;
+  padding: 16px 0 32px;
+}
+
+.app-header {
+  align-items: center;
+  gap: 14px;
+  padding: 0 0 4px;
+}
+
+.brand-lockup h1 {
+  font-size: clamp(1.75rem, 3vw, 3.2rem);
+  line-height: 0.95;
+}
+
+.eyebrow {
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+}
+
+.header-actions {
+  gap: 6px;
+  padding-top: 0;
+}
+
+.user-chip,
+.status-pill {
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 0.76rem;
+}
+
+.user-chip svg,
+.status-pill svg,
+.dashboard-nav a svg {
+  width: 14px;
+  height: 14px;
+}
+
+.icon-button {
+  min-width: 34px;
+  min-height: 34px;
+}
+
+.nav-bookrail {
+  top: 6px;
+  padding: 6px;
+}
+
+.dashboard-nav {
+  gap: 6px;
+}
+
+.dashboard-nav a {
+  min-height: 32px;
+  gap: 5px;
+  padding: 0 9px;
+  font-size: 0.74rem;
+}
+
+.page-stage,
+.stats-grid,
+.two-column-grid,
+.learning-grid,
+.catalog-grid,
+.workspace-grid {
+  gap: 12px;
+}
+
+.today-hero,
+.settings-panel,
+.identity-panel,
+.learning-panel,
+.progress-panel,
+.learnt-panel,
+.history-panel,
+.timeline-panel,
+.books-panel,
+.imports-panel,
+.languages-panel,
+.skills-panel,
+.word-catalog-panel,
+.reminder-slots-panel {
+  padding: 16px;
+}
+
+.today-hero {
+  min-height: 330px;
+}
+
+.today-word-stage {
+  min-height: 250px;
+  grid-template-columns: minmax(160px, 0.72fr) minmax(220px, 1.1fr) minmax(160px, 0.72fr);
+}
+
+.today-word-core h2 {
+  max-width: 10em;
+  font-size: clamp(2.15rem, 4.1vw, 4.25rem);
+  line-height: 0.9;
+}
+
+.today-word-core > span,
+.meaning-orbit div span,
+.stat-label,
+.panel-note,
+.settings-form label span,
+.language-form label span,
+.catalog-word-card dt,
+.skill-summary span,
+.quiz-progress span {
+  font-size: 0.58rem;
+  letter-spacing: 0.11em;
+}
+
+.meaning-orbit p,
+.hero-note,
+.hero-error,
+.settings-form input,
+.settings-form select,
+.settings-form textarea,
+.plan-editor select,
+.language-form input,
+.catalog-toolbar select,
+.slot-row input,
+.search-field,
+.history-controls input,
+.primary-button,
+.secondary-button,
+.ghost-button,
+.toggle-row,
+.book-learning-toggle,
+.check-row,
+.quiz-option,
+.skill-tab,
+.level-button,
+.chunk-button {
+  font-size: 0.78rem;
+}
+
+.panel-heading h2 {
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+}
+
+.stat-tile,
+.language-row,
+.catalog-word-card,
+.skill-summary article,
+.quiz-progress,
+.quiz-question,
+.book-row,
+.progress-card,
+.learnt-card,
+.history-card,
+.plan-word-card,
+.answer-reveal,
+.context-strip {
+  padding: 12px;
+}
+
+.stat-value {
+  font-size: clamp(1.05rem, 2vw, 1.55rem);
+}
+
+.catalog-word-title h3,
+.book-main h3,
+.progress-main h3,
+.learnt-title h3,
+.plan-word-card h3,
+.quiz-heading h3,
+.recent-list h3 {
+  font-size: clamp(0.98rem, 1.4vw, 1.18rem);
+}
+
+.hero-panel::after {
+  font-size: clamp(3.5rem, 9vw, 7rem);
+}
+
+.login-shell {
+  padding: clamp(16px, 3.5vw, 38px);
+}
+
+.login-panel {
+  width: min(540px, 100%);
+  gap: 12px;
+  padding: clamp(22px, 3.8vw, 34px);
+  overflow: hidden;
+}
+
+.hero-mark {
+  width: 42px;
+  height: 42px;
+}
+
+.login-panel h1 {
+  max-width: 100%;
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+  line-height: 0.98;
+  overflow-wrap: normal;
+}
+
+.login-copy {
+  max-width: 48ch;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.login-button {
+  min-height: 42px;
+  max-width: 100%;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 980px) {
+  html {
+    font-size: 11.5px;
+  }
+
+  .app-shell {
+    width: min(100% - 24px, 1280px);
+    padding-top: 12px;
+  }
+
+  .brand-lockup h1 {
+    font-size: clamp(1.55rem, 6vw, 2.45rem);
+  }
+
+  .today-word-stage,
+  .two-column-grid,
+  .two-column-grid.wide-left,
+  .learning-grid,
+  .catalog-grid,
+  .workspace-grid,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .today-word-core h2 {
+    font-size: clamp(2rem, 9vw, 3.6rem);
+  }
+}
+
+@media (max-width: 620px) {
+  html {
+    font-size: 11px;
+  }
+
+  .app-shell {
+    width: min(100% - 16px, 1280px);
+    gap: 10px;
+    padding-bottom: 22px;
+  }
+
+  .brand-lockup h1 {
+    font-size: clamp(1.45rem, 9vw, 2.2rem);
+  }
+
+  .dashboard-nav a {
+    min-height: 30px;
+    padding: 0 8px;
+    font-size: 0.72rem;
+  }
+
+  .today-hero,
+  .settings-panel,
+  .identity-panel,
+  .learning-panel,
+  .progress-panel,
+  .learnt-panel,
+  .history-panel,
+  .timeline-panel,
+  .books-panel,
+  .imports-panel,
+  .languages-panel,
+  .skills-panel,
+  .word-catalog-panel,
+  .reminder-slots-panel {
+    padding: 12px;
+  }
+
+  .today-word-core h2 {
+    font-size: clamp(2rem, 14vw, 3.2rem);
+  }
+
+  .login-panel h1 {
+    font-size: clamp(1.85rem, 12vw, 2.75rem);
+  }
+}
+
+/* Comfortable final scale. Keep below every other override. */
+html {
+  font-size: 13px;
+}
+
+body {
+  font-size: 0.92rem;
+}
+
+h1 {
+  font-size: clamp(1.35rem, 2vw, 2.05rem);
+  line-height: 1.05;
+}
+
+.app-shell {
+  gap: 16px;
+  padding: 18px 0 36px;
+}
+
+.app-header {
+  gap: 16px;
+  padding: 2px 0 6px;
+}
+
+.brand-lockup h1 {
+  font-size: clamp(2.05rem, 3.6vw, 3.8rem);
+  line-height: 0.95;
+}
+
+.eyebrow {
+  font-size: 0.64rem;
+}
+
+.user-chip,
+.status-pill {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 0.82rem;
+}
+
+.user-chip svg,
+.status-pill svg,
+.dashboard-nav a svg {
+  width: 15px;
+  height: 15px;
+}
+
+.icon-button {
+  min-width: 38px;
+  min-height: 38px;
+}
+
+.nav-bookrail {
+  padding: 7px;
+}
+
+.dashboard-nav a {
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 0.82rem;
+}
+
+.page-stage,
+.stats-grid,
+.two-column-grid,
+.learning-grid,
+.catalog-grid,
+.workspace-grid {
+  gap: 14px;
+}
+
+.today-hero,
+.settings-panel,
+.identity-panel,
+.learning-panel,
+.progress-panel,
+.learnt-panel,
+.history-panel,
+.timeline-panel,
+.books-panel,
+.imports-panel,
+.languages-panel,
+.skills-panel,
+.word-catalog-panel,
+.reminder-slots-panel {
+  padding: 18px;
+}
+
+.today-hero {
+  min-height: 380px;
+}
+
+.today-word-stage {
+  min-height: 290px;
+}
+
+.today-word-core h2 {
+  font-size: clamp(2.75rem, 5vw, 5.2rem);
+}
+
+.today-word-core > span,
+.meaning-orbit div span,
+.stat-label,
+.panel-note,
+.settings-form label span,
+.language-form label span,
+.catalog-word-card dt,
+.skill-summary span,
+.quiz-progress span {
+  font-size: 0.64rem;
+}
+
+.meaning-orbit p,
+.hero-note,
+.hero-error,
+.settings-form input,
+.settings-form select,
+.settings-form textarea,
+.plan-editor select,
+.language-form input,
+.catalog-toolbar select,
+.slot-row input,
+.search-field,
+.history-controls input,
+.primary-button,
+.secondary-button,
+.ghost-button,
+.toggle-row,
+.book-learning-toggle,
+.check-row,
+.quiz-option,
+.skill-tab,
+.level-button,
+.chunk-button {
+  font-size: 0.86rem;
+}
+
+.panel-heading h2 {
+  font-size: clamp(1.2rem, 1.9vw, 1.6rem);
+}
+
+.stat-tile,
+.language-row,
+.catalog-word-card,
+.skill-summary article,
+.quiz-progress,
+.quiz-question,
+.book-row,
+.progress-card,
+.learnt-card,
+.history-card,
+.plan-word-card,
+.answer-reveal,
+.context-strip {
+  padding: 14px;
+}
+
+.stat-value {
+  font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+}
+
+.catalog-word-title h3,
+.book-main h3,
+.progress-main h3,
+.learnt-title h3,
+.plan-word-card h3,
+.quiz-heading h3,
+.recent-list h3 {
+  font-size: clamp(1.05rem, 1.55vw, 1.3rem);
+}
+
+.login-panel {
+  width: min(620px, 100%);
+  gap: 14px;
+  padding: clamp(24px, 4.2vw, 40px);
+}
+
+.hero-mark {
+  width: 48px;
+  height: 48px;
+}
+
+.login-panel h1 {
+  font-size: clamp(2.45rem, 5vw, 4rem);
+}
+
+.login-copy {
+  max-width: 52ch;
+  font-size: 0.9rem;
+}
+
+.login-button {
+  min-height: 48px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 980px) {
+  html {
+    font-size: 12.5px;
+  }
+
+  .brand-lockup h1 {
+    font-size: clamp(1.8rem, 7vw, 2.85rem);
+  }
+
+  .today-word-core h2 {
+    font-size: clamp(2.45rem, 10vw, 4.2rem);
+  }
+}
+
+@media (max-width: 620px) {
+  html {
+    font-size: 12px;
+  }
+
+  .brand-lockup h1 {
+    font-size: clamp(1.65rem, 10vw, 2.55rem);
+  }
+
+  .dashboard-nav a {
+    min-height: 32px;
+    padding: 0 9px;
+    font-size: 0.78rem;
+  }
+
+  .today-hero,
+  .settings-panel,
+  .identity-panel,
+  .learning-panel,
+  .progress-panel,
+  .learnt-panel,
+  .history-panel,
+  .timeline-panel,
+  .books-panel,
+  .imports-panel,
+  .languages-panel,
+  .skills-panel,
+  .word-catalog-panel,
+  .reminder-slots-panel {
+    padding: 14px;
+  }
+
+  .today-word-core h2 {
+    font-size: clamp(2.3rem, 15vw, 3.6rem);
+  }
+
+  .login-panel h1 {
+    font-size: clamp(2.2rem, 13vw, 3.2rem);
+  }
+}
+.language-reminder-editor {
+  display: grid;
+  gap: 12px;
+}
+
+.compact-divider {
+  margin: 2px 0 0;
+}
+
+.language-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 8px;
+}
+
+.language-choice {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(30, 41, 59, 0.13);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.58);
+  padding: 8px 10px;
+}
+
+.language-choice.is-selected {
+  border-color: rgba(15, 118, 110, 0.42);
+  background: rgba(15, 118, 110, 0.08);
+}
+
+.language-choice input {
+  width: 16px;
+  min-height: 16px;
+}
+
+.language-choice span {
+  display: grid;
+  gap: 2px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.15;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.language-choice strong {
+  color: var(--ink);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+}
+
+.language-level-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.language-level-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(150px, 0.44fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.language-level-row > span {
+  display: grid;
+  gap: 3px;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 850;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.language-level-row small {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .language-level-row {
+    grid-template-columns: 1fr;
   }
 }

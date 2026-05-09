@@ -1,8 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import {
-  ArrowDown,
+  ArrowRight,
   CalendarDays,
   CheckCircle2,
   Clock,
@@ -30,16 +31,9 @@ export function StatusPill({ status }) {
 }
 
 export function Stat({ icon: Icon, label, value, tone = "leaf" }) {
-  const toneClass =
-    tone === "maize"
-      ? "bg-maize/10 text-[#8a5b00]"
-      : tone === "clay"
-        ? "bg-clay/10 text-clay"
-        : "bg-leaf/10 text-leaf";
-
   return (
     <section className="stat-tile">
-      <span className={`stat-icon ${toneClass}`}>
+      <span className={`stat-icon is-${tone}`}>
         <Icon size={18} strokeWidth={2.2} />
       </span>
       <span className="stat-label">{label}</span>
@@ -48,16 +42,21 @@ export function Stat({ icon: Icon, label, value, tone = "leaf" }) {
   );
 }
 
-export function DashboardNav({ items }) {
+export function DashboardNav({ items, activeHref }) {
   return (
-    <nav className="dashboard-nav" aria-label="Dashboard sections">
-      {items.map((item) => (
-        <a key={item.href} href={item.href}>
-          {item.icon ? <item.icon size={16} /> : null}
-          <span>{item.label}</span>
-        </a>
-      ))}
-    </nav>
+    <div className="nav-bookrail">
+      <nav className="dashboard-nav" aria-label="Dashboard sections">
+        {items.map((item) => {
+          const active = item.href === activeHref;
+          return (
+            <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined}>
+              {item.icon ? <item.icon size={16} /> : null}
+              <span>{item.label}</span>
+            </Link>
+          );
+        })}
+      </nav>
+    </div>
   );
 }
 
@@ -140,10 +139,10 @@ export function TodayWordHero({
           >
             <RefreshCw className={refreshing ? "animate-spin" : ""} size={20} />
           </button>
-          <a className="scroll-button" href="#learnt">
-            <ArrowDown size={18} />
-            <span>Scroll</span>
-          </a>
+          <Link className="scroll-button" href="/learnt">
+            <ArrowRight size={18} />
+            <span>Learnt</span>
+          </Link>
         </div>
       </div>
     </section>
@@ -171,7 +170,7 @@ export function LoginScreen({ loading, onLogin, status }) {
           </p>
           <button type="button" className="primary-button login-button" onClick={onLogin}>
             {loading ? <Loader2 className="animate-spin" size={19} /> : <KeyRound size={19} />}
-            <span>{loading ? "Checking Session" : "Sign In With Authentik"}</span>
+            <span>{loading ? "Opening" : "Sign In With Authentik"}</span>
           </button>
           {status.kind === "error" ? <p className="login-error">{status.text}</p> : null}
         </motion.div>
